@@ -231,7 +231,7 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* Configuration reminder */}
+        {/* Configuration reminder 
         {appointments.length === 0 && !loading && (
           <Card className="mt-8 border-accent/50 bg-accent/5 animate-fade-in">
             <CardContent className="p-6">
@@ -250,7 +250,7 @@ export default function Dashboard() {
               </div>
             </CardContent>
           </Card>
-        )}
+        )} */}
       </main>
     </div>
   );

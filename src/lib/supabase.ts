@@ -2,39 +2,57 @@ import { createClient } from '@supabase/supabase-js';
 
 // ⚠️ CONFIGURA TUS CREDENCIALES DE SUPABASE AQUÍ
 // Reemplaza estos valores con los de tu proyecto de Supabase
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'TU_SUPABASE_URL';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'TU_SUPABASE_ANON_KEY';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_DEFAULT_KEY;
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 // Tipos para la base de datos
+export type AppointmentCategory =
+  | 'medical'
+  | 'social'
+  | 'personal'
+  | 'other';
+
 export interface Appointment {
   id: string;
   user_id: string;
   title: string;
   description?: string;
-  category: 'medical' | 'social' | 'personal' | 'other';
-  date: string;
-  time: string;
+  category: AppointmentCategory;
+  date: string; // YYYY-MM-DD
+  time: string; // HH:mm:ss
   location?: string;
   notes?: string;
   reminder: boolean;
   created_at: string;
 }
 
+/* Tipo para crear citas (NO user_id) */
+export type CreateAppointment = Omit<
+  Appointment,
+  'id' | 'user_id' | 'created_at'
+>;
+
+/* =========================
+   USER PROFILE
+========================= */
+
 export interface UserProfile {
   id: string;
-  email: string;
   full_name?: string;
   phone?: string;
   created_at: string;
 }
 
-// Funciones de autenticación
+/* =========================
+   AUTH SERVICE
+========================= */
+
 export const authService = {
   async signUp(email: string, password: string, fullName?: string) {
     const redirectUrl = `${window.location.origin}/`;
-    
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -45,6 +63,7 @@ export const authService = {
         },
       },
     });
+
     return { data, error };
   },
 
@@ -53,6 +72,7 @@ export const authService = {
       email,
       password,
     });
+
     return { data, error };
   },
 
@@ -62,63 +82,86 @@ export const authService = {
   },
 
   async getCurrentUser() {
-    const { data: { user }, error } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
+
     return { user, error };
   },
 
   async getSession() {
-    const { data: { session }, error } = await supabase.auth.getSession();
+    const {
+      data: { session },
+      error,
+    } = await supabase.auth.getSession();
+
     return { session, error };
   },
 };
 
-// Funciones para citas
+/* =========================
+   APPOINTMENTS SERVICE
+========================= */
+
 export const appointmentsService = {
-  async getAll(userId: string) {
+  /* Get all appointments (RLS filters by user) */
+  async getAll() {
     const { data, error } = await supabase
       .from('appointments')
       .select('*')
-      .eq('user_id', userId)
       .order('date', { ascending: true });
-    return { data, error };
+
+    return { data: data as Appointment[] | null, error };
   },
 
-  async create(appointment: Omit<Appointment, 'id' | 'created_at'>) {
+  /* Create appointment */
+  async create(appointment: CreateAppointment) {
     const { data, error } = await supabase
       .from('appointments')
       .insert(appointment)
       .select()
       .single();
-    return { data, error };
+
+    return { data: data as Appointment | null, error };
   },
 
-  async update(id: string, updates: Partial<Appointment>) {
+  /* Update appointment */
+  async update(
+    id: string,
+    updates: Partial<CreateAppointment>
+  ) {
     const { data, error } = await supabase
       .from('appointments')
       .update(updates)
       .eq('id', id)
       .select()
       .single();
-    return { data, error };
+
+    return { data: data as Appointment | null, error };
   },
 
+  /* Delete appointment */
   async delete(id: string) {
     const { error } = await supabase
       .from('appointments')
       .delete()
       .eq('id', id);
+
     return { error };
   },
 
-  async getUpcoming(userId: string) {
+  /* Get upcoming appointments */
+  async getUpcoming(limit = 5) {
     const today = new Date().toISOString().split('T')[0];
+
     const { data, error } = await supabase
       .from('appointments')
       .select('*')
-      .eq('user_id', userId)
       .gte('date', today)
       .order('date', { ascending: true })
-      .limit(5);
-    return { data, error };
+      .limit(limit);
+
+    return { data: data as Appointment[] | null, error };
   },
 };
