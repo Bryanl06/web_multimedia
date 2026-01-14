@@ -155,25 +155,25 @@ export default function Auth() {
     <div className="min-h-screen bg-background flex flex-col">
       {/* HEADER */}
       <header className="border-b-2 border-border/50 bg-background">
-        <div className="container flex h-20 items-center">
+        <div className="container flex h-16 sm:h-20 items-center px-4">
           <Link to="/" className="flex items-center gap-3">
-            <Button variant="ghost" className="gap-2">
-              <ArrowLeft className="h-5 w-5" />
+            <Button variant="ghost" className="gap-2 text-sm sm:text-base">
+              <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
               Volver
             </Button>
           </Link>
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center p-4 py-12">
+      <main className="flex-1 flex items-center justify-center p-4 py-8 sm:py-12">
         <div className="w-full max-w-md">
           {/* LOGO */}
-          <div className="text-center mb-8">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary shadow-soft">
-                <Calendar className="h-8 w-8 text-primary-foreground" />
+          <div className="text-center mb-6 sm:mb-8">
+            <Link to="/" className="inline-flex items-center gap-2 sm:gap-3">
+              <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-primary shadow-soft">
+                <Calendar className="h-6 w-6 sm:h-8 sm:w-8 text-primary-foreground" />
               </div>
-              <span className="text-3xl font-bold">
+              <span className="text-2xl sm:text-3xl font-bold">
                 Cita<span className="text-primary">Fácil</span>
               </span>
             </Link>

@@ -1,13 +1,21 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Calendar, Home, Plus, User, LogOut, Menu, X } from 'lucide-react';
+import { Calendar, Home, Plus, User, LogOut, Menu, X, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export function Header() {
   const { user, signOut } = useAuth();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(false);
+
+  useEffect(() => {
+    // Check if app is already installed
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      setIsInstalled(true);
+    }
+  }, []);
 
   const navItems = [
     { href: '/', label: 'Inicio', icon: Home },
@@ -17,6 +25,7 @@ export function Header() {
           { href: '/nueva-cita', label: 'Nueva Cita', icon: Plus },
         ]
       : []),
+    ...(!isInstalled ? [{ href: '/instalar', label: 'Instalar App', icon: Download }] : []),
   ];
 
   const isActive = (path: string) => location.pathname === path;

@@ -40,62 +40,62 @@ export function AppointmentCard({ appointment, onDelete }: AppointmentCardProps)
       )}
     >
       <div className={cn("h-2", category.bgColor)} />
-      <CardContent className="p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-4 flex-1 min-w-0">
+      <CardContent className="p-4 sm:p-5">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
             {/* Category icon */}
             <div className={cn(
-              "flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl",
+              "flex h-12 w-12 sm:h-14 sm:w-14 flex-shrink-0 items-center justify-center rounded-xl",
               category.bgColor
             )}>
-              <CategoryIcon className="h-7 w-7 text-white" />
+              <CategoryIcon className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
             </div>
 
             {/* Content */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className={cn(
-                  "inline-flex items-center rounded-lg px-3 py-1 text-sm font-semibold",
+                  "inline-flex items-center rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold",
                   category.bgColor,
                   "text-white"
                 )}>
                   {category.label}
                 </span>
                 {isToday && (
-                  <span className="inline-flex items-center rounded-lg bg-accent px-3 py-1 text-sm font-bold text-accent-foreground animate-pulse-soft">
+                  <span className="inline-flex items-center rounded-lg bg-accent px-2.5 py-1 text-xs sm:text-sm font-bold text-accent-foreground animate-pulse-soft">
                     ¡HOY!
                   </span>
                 )}
                 {appointment.reminder ? (
-                  <Bell className="h-5 w-5 text-success" aria-label="Recordatorio activado" />
+                  <Bell className="h-4 w-4 sm:h-5 sm:w-5 text-success" aria-label="Recordatorio activado" />
                 ) : (
-                  <BellOff className="h-5 w-5 text-muted-foreground" aria-label="Sin recordatorio" />
+                  <BellOff className="h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground" aria-label="Sin recordatorio" />
                 )}
               </div>
 
-              <h3 className="mt-2 text-xl font-bold text-foreground truncate">
+              <h3 className="mt-2 text-lg sm:text-xl font-bold text-foreground break-words">
                 {appointment.title}
               </h3>
 
               {appointment.description && (
-                <p className="mt-1 text-base text-muted-foreground line-clamp-2">
+                <p className="mt-1 text-sm sm:text-base text-muted-foreground line-clamp-2">
                   {appointment.description}
                 </p>
               )}
 
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-base">
+              <div className="mt-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-4 text-sm sm:text-base">
                 <div className="flex items-center gap-2 text-foreground">
-                  <Calendar className="h-5 w-5 text-primary" />
+                  <Calendar className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                   <span className="capitalize font-medium">{formattedDate}</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground">
-                  <Clock className="h-5 w-5 text-primary" />
+                  <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                   <span className="font-medium">{appointment.time}</span>
                 </div>
                 {appointment.location && (
                   <div className="flex items-center gap-2 text-foreground">
-                    <MapPin className="h-5 w-5 text-primary" />
-                    <span className="font-medium">{appointment.location}</span>
+                    <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                    <span className="font-medium truncate max-w-[200px]">{appointment.location}</span>
                   </div>
                 )}
               </div>
@@ -108,10 +108,10 @@ export function AppointmentCard({ appointment, onDelete }: AppointmentCardProps)
               variant="ghost"
               size="icon-lg"
               onClick={() => onDelete(appointment.id)}
-              className="flex-shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+              className="self-end sm:self-start flex-shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
               aria-label={`Eliminar cita: ${appointment.title}`}
             >
-              <Trash2 className="h-6 w-6" />
+              <Trash2 className="h-5 w-5 sm:h-6 sm:w-6" />
             </Button>
           )}
         </div>
