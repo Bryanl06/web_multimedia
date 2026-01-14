@@ -101,22 +101,22 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <main className="container py-8">
+      <main className="container py-6 sm:py-8 px-4">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2 animate-fade-in">
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2 animate-fade-in">
             Mis Citas
           </h1>
-          <p className="text-lg text-muted-foreground animate-fade-in">
+          <p className="text-base sm:text-lg text-muted-foreground animate-fade-in">
             Hoy es {format(new Date(), "EEEE, d 'de' MMMM", { locale: es })}
           </p>
         </div>
 
         {/* Quick actions */}
-        <div className="mb-8 animate-slide-up">
+        <div className="mb-6 sm:mb-8 animate-slide-up">
           <Link to="/nueva-cita">
-            <Button variant="accessible" className="gap-3">
-              <Plus className="h-6 w-6" />
+            <Button variant="accessible" className="gap-2 sm:gap-3 w-full sm:w-auto">
+              <Plus className="h-5 w-5 sm:h-6 sm:w-6" />
               Añadir nueva cita
             </Button>
           </Link>

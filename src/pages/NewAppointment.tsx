@@ -57,12 +57,12 @@ export default function NewAppointment() {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <main className="container py-8 max-w-2xl">
-        <div className="mb-8 animate-fade-in">
-          <h1 className="text-3xl font-bold text-foreground mb-2">
+      <main className="container py-6 sm:py-8 px-4 max-w-2xl">
+        <div className="mb-6 sm:mb-8 animate-fade-in">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
             Nueva Cita
           </h1>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-base sm:text-lg text-muted-foreground">
             Rellena los datos de tu cita paso a paso
           </p>
         </div>

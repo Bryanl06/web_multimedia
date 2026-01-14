@@ -108,7 +108,7 @@ export function AppointmentForm({ onSubmit, isLoading }: AppointmentFormProps) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {categories.map(([key, config]) => {
               const Icon = config.icon;
               const isSelected = formData.category === key;
@@ -118,7 +118,7 @@ export function AppointmentForm({ onSubmit, isLoading }: AppointmentFormProps) {
                   type="button"
                   onClick={() => setFormData({ ...formData, category: key })}
                   className={cn(
-                    "flex flex-col items-center gap-3 p-6 rounded-xl border-2 transition-all duration-200",
+                    "flex flex-col items-center gap-2 sm:gap-3 p-4 sm:p-6 rounded-xl border-2 transition-all duration-200",
                     "hover:scale-[1.02] active:scale-[0.98]",
                     isSelected
                       ? `${config.bgColor} text-white border-transparent shadow-medium`
@@ -126,10 +126,10 @@ export function AppointmentForm({ onSubmit, isLoading }: AppointmentFormProps) {
                   )}
                   aria-pressed={isSelected}
                 >
-                  <Icon className={cn("h-10 w-10", isSelected ? "text-white" : config.color)} />
-                  <span className="text-lg font-semibold">{config.label}</span>
+                  <Icon className={cn("h-8 w-8 sm:h-10 sm:w-10", isSelected ? "text-white" : config.color)} />
+                  <span className="text-base sm:text-lg font-semibold">{config.label}</span>
                   <span className={cn(
-                    "text-sm text-center",
+                    "text-xs sm:text-sm text-center",
                     isSelected ? "text-white/80" : "text-muted-foreground"
                   )}>
                     {config.description}

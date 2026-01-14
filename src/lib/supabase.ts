@@ -28,10 +28,10 @@ export interface Appointment {
   created_at: string;
 }
 
-/* Tipo para crear citas (NO user_id) */
+/* Tipo para crear citas (incluye user_id) */
 export type CreateAppointment = Omit<
   Appointment,
-  'id' | 'user_id' | 'created_at'
+  'id' | 'created_at'
 >;
 
 /* =========================
@@ -106,12 +106,17 @@ export const authService = {
 
 export const appointmentsService = {
   /* Get all appointments (RLS filters by user) */
-  async getAll() {
-    const { data, error } = await supabase
+  async getAll(userId?: string) {
+    let query = supabase
       .from('appointments')
       .select('*')
       .order('date', { ascending: true });
+    
+    if (userId) {
+      query = query.eq('user_id', userId);
+    }
 
+    const { data, error } = await query;
     return { data: data as Appointment[] | null, error };
   },
 
