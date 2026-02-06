@@ -59,20 +59,20 @@ export default function Index() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-primary-light to-background py-16 md:py-24">
+        <section className="relative overflow-hidden bg-gradient-to-b from-primary-light to-background py-12 px-4 md:py-24">
           <div className="container">
             <div className="mx-auto max-w-3xl text-center">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-primary animate-fade-in">
-                <CheckCircle className="h-5 w-5" />
-                <span className="font-semibold">Simple y accesible para todos</span>
+              <div className="mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 sm:px-4 py-2 text-primary animate-fade-in">
+                <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                <span className="font-semibold text-sm sm:text-base">Simple y accesible para todos</span>
               </div>
               
-              <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-foreground md:text-5xl lg:text-6xl animate-slide-up">
+              <h1 className="mb-4 sm:mb-6 text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground md:text-5xl lg:text-6xl animate-slide-up">
                 Gestiona tus citas
                 <span className="block text-primary">de forma sencilla</span>
               </h1>
               
-              <p className="mb-10 text-xl text-muted-foreground md:text-2xl animate-slide-up" style={{ animationDelay: '0.1s' }}>
+              <p className="mb-8 sm:mb-10 text-lg sm:text-xl text-muted-foreground md:text-2xl animate-slide-up" style={{ animationDelay: '0.1s' }}>
                 <strong>Cita Fácil</strong> te ayuda a organizar tus citas médicas, 
                 trámites y gestiones. Diseñada para ser <strong>fácil de usar</strong> por todos.
               </p>
